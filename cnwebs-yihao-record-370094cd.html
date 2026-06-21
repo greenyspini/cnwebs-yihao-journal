@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+  <title>专题 · 壹号娱乐 · 从容叙述</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    body {
+      background: #f4f9fc;  /* 柔和底调 */
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1.2rem 3rem;
+      line-height: 1.65;
+      color: #1b2b3a;
+    }
+
+    .magazine-wrapper {
+      max-width: 1000px;
+      width: 100%;
+    }
+
+    /* ===== 首页横幅 ===== */
+    .hero {
+      background: linear-gradient(145deg, #d9f0f7 0%, #b8dfeb 100%);
+      border-radius: 2.5rem 2.5rem 1.2rem 1.2rem;
+      padding: 3rem 2rem 2.8rem;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(26, 115, 130, 0.08);
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 10%;
+      width: 80%;
+      height: 4px;
+      background: rgba(6, 119, 134, 0.12);
+      border-radius: 6px;
+      filter: blur(2px);
+    }
+
+    .hero h1 {
+      font-size: 2.5rem;
+      font-weight: 400;
+      letter-spacing: 1px;
+      color: #0b3b44;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero h1 span {
+      font-weight: 600;
+      color: #156b78;
+    }
+
+    .hero .sub {
+      font-size: 1.1rem;
+      color: #1f5c68;
+      max-width: 420px;
+      margin: 0 auto;
+      border-top: 1px dashed #8dc7d6;
+      padding-top: 0.9rem;
+      opacity: 0.85;
+    }
+
+    /* ===== 三段自然介绍 ===== 网格卡片风格 */
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+      margin: 2.8rem 0 2.2rem;
+    }
+
+    .card {
+      background: #ffffffea;
+      backdrop-filter: blur(2px);
+      border-radius: 1.8rem;
+      padding: 1.8rem 1.4rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02), 0 0 0 1px #deeef3;
+      transition: transform 0.2s ease, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(21, 107, 120, 0.08), 0 0 0 1px #bbdae4;
+    }
+
+    .card-icon {
+      font-size: 1.9rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      background: #cbe6ef;
+      width: 3rem;
+      height: 3rem;
+      line-height: 3rem;
+      text-align: center;
+      border-radius: 40% 60% 50% 50% / 50% 40% 60% 50%;
+      color: #0e5d6b;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #0b454f;
+      margin: 0.3rem 0 0.6rem;
+      letter-spacing: 0.3px;
+    }
+
+    .card p {
+      font-size: 0.95rem;
+      color: #244d58;
+      margin-bottom: 0.4rem;
+      flex: 1;
+    }
+
+    .card .meta-tag {
+      margin-top: 0.9rem;
+      font-size: 0.75rem;
+      color: #4b7d89;
+      background: #e4f1f6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      align-self: flex-start;
+    }
+
+    /* ===== 背景说明段落（杂志式） ===== */
+    .background-note {
+      background: #e9f4f8;
+      border-radius: 2rem 0.8rem 2rem 0.8rem;
+      padding: 2rem 2rem 2rem 2.4rem;
+      margin: 1.8rem 0 2rem;
+      border-left: 4px solid #15727e;
+      position: relative;
+    }
+
+    .background-note::before {
+      content: '❖ 背景';
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      color: #196d7a;
+      background: #d5ecf2;
+      padding: 0.15rem 1rem;
+      border-radius: 30px;
+      display: inline-block;
+      margin-bottom: 0.7rem;
+    }
+
+    .background-note p {
+      margin: 0.2rem 0 0.5rem;
+      color: #183e47;
+    }
+
+    .background-note p strong {
+      color: #0c5b66;
+      font-weight: 500;
+    }
+
+    /* ===== FAQ 摘要（短条目） ===== */
+    .faq-mini {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.8rem;
+      background: #ffffffdb;
+      border-radius: 2rem;
+      padding: 1.4rem 1.8rem;
+      margin: 2rem 0 1.8rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+      border: 1px solid #d4e7ed;
+    }
+
+    .faq-item {
+      flex: 1 1 180px;
+    }
+
+    .faq-item .q {
+      font-weight: 500;
+      color: #0a4a55;
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+      display: inline-block;
+      border-bottom: 1px dotted #7fbac9;
+    }
+
+    .faq-item .a {
+      font-size: 0.9rem;
+      color: #2c5763;
+      margin-top: 0.1rem;
+    }
+
+    /* ===== 页尾访问提示（自然融入句子） ===== */
+    .footer-note {
+      margin-top: 2.2rem;
+      padding: 1.6rem 1.2rem;
+      border-top: 1px solid #c9dde6;
+      text-align: center;
+      font-size: 0.98rem;
+      color: #1c4b56;
+      background: #ecf5f9;
+      border-radius: 1.8rem;
+    }
+
+    .footer-note a {
+      color: #0f626f;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid #74b2c1;
+      transition: color 0.15s;
+    }
+
+    .footer-note a:hover {
+      color: #043942;
+      border-bottom-color: #043942;
+    }
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 720px) {
+      body { padding: 1.2rem 0.9rem 2.2rem; }
+      .hero { padding: 2.2rem 1.2rem 2rem; }
+      .hero h1 { font-size: 2rem; }
+      .grid-cards { grid-template-columns: 1fr; gap: 1rem; }
+      .card { padding: 1.5rem; }
+      .background-note { padding: 1.5rem; }
+      .faq-mini { flex-direction: column; gap: 0.8rem; }
+      .footer-note { font-size: 0.92rem; }
+    }
+
+    @media (max-width: 460px) {
+      .hero h1 { font-size: 1.6rem; }
+      .hero .sub { font-size: 0.95rem; }
+    }
+
+    /* 点缀细节 */
+    .dot-divider {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      background: #7fb5c2;
+      border-radius: 50%;
+      margin: 0 0.5rem;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body>
+<div class="magazine-wrapper">
+
+  <!-- 首页横幅 hero -->
+  <header class="hero">
+    <h1>· <span>壹号</span> 叙事 ·</h1>
+    <div class="sub">慢谈 · 场域 · 日常延伸</div>
+  </header>
+
+  <!-- 三段自然介绍（网格卡片） -->
+  <section class="grid-cards">
+    <div class="card">
+      <div class="card-icon">☕</div>
+      <h3>轻量氛围</h3>
+      <p>不刻意强调功能，更在意人与人之间的连接与停顿。一个可供散步、闲聊或独处的数字角落，节奏由自己决定。</p>
+      <span class="meta-tag">节奏</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🪐</div>
+      <h3>内容之隙</h3>
+      <p>无论是音乐、短篇随笔，还是简单的灵感碎片，这里留出空白让内容自然生长，不必追赶热点。</p>
+      <span class="meta-tag">留白</span>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌿</div>
+      <h3>日常刻度</h3>
+      <p>没有固定的模板，每个时期呈现出不同的面貌。像一棵植物一样，随着时间与关注的人群慢慢变化。</p>
+      <span class="meta-tag">生长</span>
+    </div>
+  </section>
+
+  <!-- 背景说明 -->
+  <div class="background-note">
+    <p>在信息频繁流动的今天，<strong>壹号娱乐</strong> 更像一个安静的路标。它不制造喧哗，也不追逐瞬时流量，而是围绕“轻内容、慢社交”构建了一个微小的栖息地。这个站点最初起源于对碎片化阅读的另一种尝试——把页面当作纸张，留下足够的呼吸感，让文字、图像与功能彼此让渡。从记录日常琐事到分享安静的观察，整个氛围始终温和、低噪。</p>
+    <p style="margin-top:0.8rem;">所以这里没有催促的按钮，也没有复杂的层级。一切围绕“打开 — 浏览 — 合上”的自然动作设计，更像是翻一本有着毛边的小册子。</p>
+  </div>
+
+  <!-- FAQ 摘要 2~3条，杂志风格 -->
+  <div class="faq-mini">
+    <div class="faq-item">
+      <span class="q">▸ 这里有什么特别之处？</span>
+      <div class="a">没有强制推送或实时通知，你可以按自己的步调漫游。页面之间保留间隔与留白，读起来更像是一份短小的独立杂志。</div>
+    </div>
+    <div class="faq-item">
+      <span class="q">▸ 内容更新频繁吗？</span>
+      <div class="a">没有固定周期，更多跟随灵感或季节变化。有时是一段随笔，有时只是一张安静的照片加一句注释。</div>
+    </div>
+    <div class="faq-item">
+      <span class="q">▸ 如何理解这个名称？</span>
+      <div class="a">“壹号”更像一个起点代号，不定义具体范畴。它允许每个人用自己的方式填充、解释、甚至忽略。</div>
+    </div>
+  </div>
+
+  <!-- 页尾访问提示 —— 自然嵌入链接 -->
+  <footer class="footer-note">
+    <p>如果你对这样一种温和的线上场域感到好奇，不妨在某个下午慢慢翻看 <a href="https://cnwebs-yihao.com">壹号娱乐</a> 的角落。那里没有喧嚣的版头，只有一些安静的文字和等待被发现的日常注脚。</p>
+  </footer>
+
+  <!-- 极简水印，不抢眼，仅作杂志卷尾 -->
+  <div style="text-align:center; margin:2.4rem 0 0.2rem; font-size:0.7rem; color:#84aebc;letter-spacing:2px;">—— · ——</div>
+</div>
+</body>
+</html>
